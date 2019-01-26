@@ -27,8 +27,16 @@ There is a plugin for Gazebo that allows actor control based on `Twist` messages
 
 `export GAZEBO_PLUGIN_PATH=${CATKIN_WS_PATH}/build/ros_actor_cmd_vel_plugin:$GAZEBO_PLUGIN_PATH`
 
-* clone to teleop the actor (topic name is `actor1/cmd_vel`)
+* *OPTIONAL* clone to teleop the actor (topic name is `actor1/cmd_vel`)
 
 `https://github.com/CentralLabFacilities/keyboard_teleop`
 
+* clone and build
 
+`https://gitlab.com/rayvburn/actor_twist_commander`
+
+* trigger passing robot's velocities to actor's topic by sending _true_ to `/actor1/follow` topic like below
+
+`rostopic pub /actor1/follow std_msgs/Bool "data: true"`
+
+***
