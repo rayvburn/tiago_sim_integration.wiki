@@ -7,7 +7,7 @@
 
 ***
 
-## 2. Simulation launch method
+## 2. Simulation launch
 
 `roslaunch tiago_sim_integration tiago_navigation_public_012_actor.launch actor_script:=standing`
 
@@ -15,7 +15,7 @@
 
 ## 3. Actor control
 
-There is a plugin for Gazebo that allows actor control based on `Twist` messages. It is not noted that it can't accept simultaneous linear and angular motion.
+There is a plugin for Gazebo that allows the actor control based on `Twist` messages. HOWEVER, it seems that it couldn't accept simultaneous linear and angular movement.
 
 * clone and build
 
@@ -35,8 +35,22 @@ There is a plugin for Gazebo that allows actor control based on `Twist` messages
 
 `https://gitlab.com/rayvburn/actor_twist_commander`
 
-* trigger passing robot's velocities to actor's topic by sending _true_ to `/actor1/follow` topic like below
+* trigger passing the robot's velocities to the actor's topic by sending _true_ to `/actor1/follow` topic like below
 
 `rostopic pub /actor1/follow std_msgs/Bool "data: true"`
 
 ***
+
+## 4. How to run the system
+
+`roslaunch tiago_sim_integration tiago_navigation_public_012_actor.launch actor_script:=standing rviz:=false`
+
+`rosrun multitasker txt_guideHuman`
+
+`rosrun actor_twist_commander actor_twist_commander_node`
+
+* when following the robot by the actor should be started:
+
+`rostopic pub /actor1/follow std_msgs/Bool "data: true"`
+OR
+`rosrun keyboard_teleop keyboard_teleop.py _topic:=actor1/cmd_vel _speed:=0.9 _turn:=0.8`
