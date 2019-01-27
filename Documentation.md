@@ -47,10 +47,20 @@ There is a plugin for Gazebo that allows the actor control based on `Twist` mess
 
 `rosrun multitasker txt_guideHuman`
 
+***
+
+* OPTIONAL - works only when gazebo-actor-library-connected [lines](https://github.com/rayvburn/tiago_sim_integration/blob/a189a78e176fb63ad7056f9db394c5ee383fa0fc/worlds/lab_012_v1_actor_standing.world#L4721) in `.world` file are uncommented
+
 `rosrun actor_twist_commander actor_twist_commander_node`
 
-* when following the robot by the actor should be started:
+* below should be run at the start of following the robot by the actor :
 
 `rostopic pub /actor1/follow std_msgs/Bool "data: true"`
-OR
+
+OR just teleop the actor with
+
 `rosrun keyboard_teleop keyboard_teleop.py _topic:=actor1/cmd_vel _speed:=0.9 _turn:=0.8`
+
+## 5. Issues
+
+Open loop script (actor's poses times are matched to robot's poses [line](https://github.com/rayvburn/tiago_sim_integration/blob/a189a78e176fb63ad7056f9db394c5ee383fa0fc/worlds/lab_012_v1_actor_standing.world#L4790))  works well if the robot goes flawlessly through whole scenario. Otherwise there will probably some 'crashes' occur.
