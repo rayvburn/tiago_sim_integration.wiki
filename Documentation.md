@@ -64,3 +64,11 @@ OR just teleop the actor with
 ## 5. Issues
 
 Open loop script (actor's poses times are matched to robot's poses [line](https://github.com/rayvburn/tiago_sim_integration/blob/a189a78e176fb63ad7056f9db394c5ee383fa0fc/worlds/lab_012_v1_actor_standing.world#L4790))  works well if the robot goes flawlessly through whole scenario. Otherwise there will probably some 'crashes' occur.
+
+## 6. Symlinks
+
+2 files need to be symlinked to another directories:
+
+`${CATKIN_WS}/src/pal_tiago/tiago_robot/tiago_bringup/config/tiago_motions_titanium.yaml`
+
+`${HOME}/.pal/pose.yaml`
