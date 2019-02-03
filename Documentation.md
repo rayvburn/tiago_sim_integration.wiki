@@ -67,7 +67,7 @@ Open loop script (actor's poses times are matched to robot's poses [line](https:
 
 ## 6. Symlinks
 
-2 files need to be symlinked to another directories:
+2 files need ARE symlinked to another directories:
 
 `${CATKIN_WS}/src/pal_tiago/tiago_robot/tiago_bringup/config/tiago_motions_titanium.yaml`
 
