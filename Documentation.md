@@ -71,10 +71,4 @@ Open loop script (actor's poses times are matched to robot's poses [line](https:
 
 `rm ~/.pal/pose.yaml`
 
-`rm ~/ws_incare/src/tiago_sim_integration/tiago_motions_steel.yaml`
-
-`ln -s ~/ws_incare/src/tiago_sim_integration/pose.yaml ~/.pal/`
-
-`ln -s ~/ws_incare/src/tiago_sim_integration/tiago_motions_steel.yaml ~/tiago_public_ws/src/tiago_robot/tiago_bringup/config`
-
-This is a temporary solution - **TODO:** add separate `.yaml` to extend the `Parameter Server` and not to overwrite original file.
+`ln -s ~/ws_incare/src/tiago_sim_integration/config/pose.yaml ~/.pal/`
