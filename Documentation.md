@@ -9,7 +9,13 @@
 
 ## 2. Simulation launch
 
+1 person:
+
 `roslaunch tiago_sim_integration tiago_navigation_public_012_actor.launch actor_script:=standing`
+
+2 people in the room:
+
+`roslaunch tiago_sim_integration tiago_navigation_public_012_actor.launch actor_script:=standing_2`
 
 *** 
 
@@ -43,6 +49,8 @@ There is a plugin for Gazebo that allows the actor control based on `Twist` mess
 
 ## 4. How to run the system
 
+Example:
+
 `roslaunch tiago_sim_integration tiago_navigation_public_012_actor.launch actor_script:=standing rviz:=false`
 
 `rosrun multitasker txt_guideHuman`
@@ -67,7 +75,7 @@ Open loop script (actor's poses times are matched to robot's poses [line](https:
 
 ## 6. Symlinks
 
-2 files should be symlinked with another directories. To allow seeing the contents in repository the symlinks TO ORIGINAL folders are created:
+1 file should be symlinked with another directory:
 
 `rm ~/.pal/pose.yaml`
 
