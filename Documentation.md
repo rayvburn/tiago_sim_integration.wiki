@@ -6,8 +6,56 @@
 
 
 ***
+## 2. Simulation installation
 
-## 2. Simulation launch
+* Follow instructions on wiki here:
+[Installing Ubuntu with ROS](http://wiki.ros.org/Robots/TIAGo/Tutorials/Installation/InstallUbuntuAndROS)
+
+* Uninstall gazebo7 with this:
+```bash
+sudo apt-get remove ros-kinetic-gazebo*
+sudo apt-get remove gazebo*
+```
+
+* Install gazebo8
+```bash
+sudo apt-get install ros-kinetic-gazebo8*
+```
+
+* Then start installing Tiago simulator
+
+[Tiago simulator](http://wiki.ros.org/Robots/TIAGo/Tutorials/Installation/TiagoSimulation)
+
+BUT first replace 2 lines in given .rosinstall file to get
+
+[pal_hardware_gazebo](https://github.com/rayvburn/pal_hardware_gazebo) - kinetic-devel
+
+[pal_gazebo_plugins](https://github.com/rayvburn/pal_gazebo_plugins) - kinetic-devel
+
+packages from rayvburn repositories. Also you need to add our additional packages:
+
+[tiago_sim_integration](https://github.com/rayvburn/tiago_sim_integration) - devel
+
+[incare_people_sim](https://github.com/rayvburn/incare_people_sim) - master
+
+Move on with instalation tutorial.
+
+* Copy our worlds from _tiago_sim_integration_ package to _pal_gazebo_worlds_ package
+* Force usage of graphics instruction set of OpenGL2
+```bash
+echo "export SVGA_VGPU10=0" >> ~/.profile
+```
+
+* Set needed gazebo path
+```bash
+echo "export GAZEBO_MODEL_PATH=~/tiago_public_ws/src/tiago_sim_integration/models:$GAZEBO_MODEL_PATH" >> ~/.bashrc
+source ~/.bashrc
+```
+
+A lot of work to do but it will be done automatically soon! (Or just by VM)
+
+***
+## 3. Simulation launch
 
 1 person:
 
@@ -19,7 +67,7 @@
 
 *** 
 
-## 3. Actor control
+## 4. Actor control
 
 There is a plugin for Gazebo that allows the actor control based on `Twist` messages. HOWEVER, it seems that it couldn't accept simultaneous linear and angular movement.
 
@@ -47,7 +95,7 @@ There is a plugin for Gazebo that allows the actor control based on `Twist` mess
 
 ***
 
-## 4. How to run the system
+## 5. How to run the system
 
 Example:
 
@@ -69,13 +117,13 @@ OR just teleop the actor with
 
 `rosrun keyboard_teleop keyboard_teleop.py _topic:=actor1/cmd_vel _speed:=0.9 _turn:=0.8`
 
-## 5. Issues
+## 6. Issues
 
 * Open loop script (actor's poses times are matched to robot's poses [line](https://github.com/rayvburn/tiago_sim_integration/blob/a189a78e176fb63ad7056f9db394c5ee383fa0fc/worlds/lab_012_v1_actor_standing.world#L4790))  works well if the robot goes flawlessly through whole scenario. Otherwise there will probably some 'crashes' occur.
 
 * Sitting script doesn't work at the moment.
 
-## 6. Symlinks
+## 7. Symlinks
 
 1 file should be symlinked with another directory:
 
