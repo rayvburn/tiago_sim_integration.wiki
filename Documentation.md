@@ -123,6 +123,24 @@ OR just teleop the actor with
 
 * Sitting script doesn't work at the moment.
 
+* Laser rays go thorugh actor's leg because of generic Gazebo `ray` sensor usage. This could be avoided by changing sensor type in laser files to `gpu_ray`. **WARNING! In VM Gazebo will very likely crash after change.** Laser config files are in the `pmb2_robot/pmb2_description/urdf/sensors` folder:
+
+`hokuyo_urg_04lx_ug01_laser.gazebo.xacro`
+
+`sick_tim551_laser.gazebo.xacro`
+
+`sick_tim561_laser.gazebo.xacro`
+
+`sick_tim571_laser.gazebo.xacro`.
+
+The only mod that needs to be done in each of these files is changing sensor type from this:
+
+`<sensor type="ray" name="${name}">`
+
+to this
+
+`<sensor type="gpu_ray" name="${name}">`
+
 ## 7. Symlinks
 
 1 file should be symlinked with another directory:
