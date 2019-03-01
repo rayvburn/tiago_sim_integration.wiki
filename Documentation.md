@@ -34,7 +34,7 @@ BUT first replace 2 lines in given .rosinstall file to get
 
 packages from rayvburn repositories. Also you need to add our additional packages:
 
-[tiago_sim_integration](https://github.com/rayvburn/tiago_sim_integration) - devel
+[tiago_sim_integration](https://github.com/rayvburn/tiago_sim_integration) - master
 
 [incare_people_sim](https://github.com/rayvburn/incare_people_sim) - master
 
