@@ -18,29 +18,46 @@ sudo apt-get remove gazebo*
 ```
 
 * Install gazebo8
+First you may want to read this:
+[Gazebo installation tutorial](http://gazebosim.org/tutorials?tut=install_ubuntu)
+then just run this
 ```bash
 sudo apt-get install ros-kinetic-gazebo8*
 ```
 
-* Then start installing Tiago simulator
+* Start installing Tiago simulator
 
 [Tiago simulator](http://wiki.ros.org/Robots/TIAGo/Tutorials/Installation/TiagoSimulation)
 
-BUT first replace 2 lines in given .rosinstall file to get
+BUT after getting .rosintall file replace 2 lines to get these repos from rayvburn:
 
 [pal_hardware_gazebo](https://github.com/rayvburn/pal_hardware_gazebo) - kinetic-devel
 
+```
+- git: {local-name: pal_gazebo_plugins,           uri: 'https://github.com/rayvburn/pal_gazebo_plugins.git', version: 'kinetic-devel'}
+```
 [pal_gazebo_plugins](https://github.com/rayvburn/pal_gazebo_plugins) - kinetic-devel
 
-packages from rayvburn repositories. Also you need to add our additional packages:
+```
+- git: {local-name: pal_hardware_gazebo,          uri: 'https://github.com/rayvburn/pal_hardware_gazebo.git', version: 'kinetic-devel'}
+```
+Also you need to add our additional packages:
 
 [tiago_sim_integration](https://github.com/rayvburn/tiago_sim_integration) - master
 
 [incare_people_sim](https://github.com/rayvburn/incare_people_sim) - master
 
-Move on with instalation tutorial.
+```
+- git: {local-name: tiago_sim_integration,        uri: 'https://github.com/rayvburn/tiago_sim_integration.git', version: 'master'}
+- git: {local-name: incare_people_sim,            uri: 'https://github.com/rayvburn/incare_people_sim.git', version: 'master'}
+```
 
-* Copy our worlds from _tiago_sim_integration_ package to _pal_gazebo_worlds_ package
+Move on with instalation tutorial - after getting it done run script which copies necessary files into PAL directories:
+```bash
+cd ~/tiago_public_ws/src/tiago_sim_integration
+./tiago_inject.sh
+```
+
 * Force usage of graphics instruction set of OpenGL2
 ```bash
 echo "export SVGA_VGPU10=0" >> ~/.profile
@@ -52,7 +69,7 @@ echo "export GAZEBO_MODEL_PATH=~/tiago_public_ws/src/tiago_sim_integration/model
 source ~/.bashrc
 ```
 
-A lot of work to do but it will be done automatically soon! (Or just by VM)
+A lot of work to set everything up...
 
 ***
 ## 3. Simulation launch
@@ -102,6 +119,8 @@ Example:
 `roslaunch tiago_sim_integration tiago_navigation_public_012_actor.launch actor_script:=standing rviz:=false`
 
 `rosrun multitasker txt_guideHuman`
+
+!!! Deprecated. Follow intructions on gitlab repo. 
 
 ***
 
