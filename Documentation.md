@@ -41,15 +41,50 @@ BUT after getting .rosintall file replace 2 lines to get these repos from rayvbu
 ```
 - git: {local-name: pal_hardware_gazebo,          uri: 'https://github.com/rayvburn/pal_hardware_gazebo.git', version: 'kinetic-devel'}
 ```
-Also you need to add our additional packages:
+Also you need to add our additional package:
 
 [tiago_sim_integration](https://github.com/rayvburn/tiago_sim_integration) - master
-
-[incare_people_sim](https://github.com/rayvburn/incare_people_sim) - master
 
 ```
 - git: {local-name: tiago_sim_integration,        uri: 'https://github.com/rayvburn/tiago_sim_integration.git', version: 'master'}
 ```
+
+Addition of `moveit`'s rosinstall may be necessary too:
+
+[moveit rosinstall](https://github.com/ros-planning/moveit/blob/master/moveit.rosinstall)
+
+`catkin build -DCATKIN_ENABLE_TESTING=0`
+
+`git clone git@github.com:wg-perception/object_recognition_msgs.git`
+
+`git clone git@github.com:wg-perception/object_recognition_ros.git`
+
+`git clone git@github.com:davetcoleman/graph_msgs.git`
+
+`git clone git@github.com:plasmodic/ecto.git`
+
+`catkin build object_recognition_msgs`
+
+`git clone git@github.com:plasmodic/ecto_ros.git`
+
+`git@github.com:wg-perception/object_recognition_core.git`
+
+`catkin build object_recognition_ros -DCATKIN_ENABLE_TESTING=1`
+
+compilation from this point runs only with testing enabled
+`catkin build -DCATKIN_ENABLE_TESTING=1`
+
+tiago_pcl_tutorial: package.xml -> package.xml_NOCOMPILE
+
+rviz_plugin_covariance: package.xml -> package.xml_NOCOMPILE
+
+`catkin build -DCATKIN_ENABLE_TESTING=0`
+
+`catkin build -DCATKIN_ENABLE_TESTING=1`
+
+
+
+
 
 Move on with instalation tutorial - after getting it done run script which copies necessary files into PAL directories:
 ```bash
