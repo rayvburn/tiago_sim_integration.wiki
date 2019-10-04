@@ -82,6 +82,29 @@ rviz_plugin_covariance: package.xml -> package.xml_NOCOMPILE
 
 `catkin build -DCATKIN_ENABLE_TESTING=1`
 
+######source the workspace: 
+
+`cd {WS_DIR}`
+
+`source devel/setup.bash`
+
+#### go ahead installing other missing packages:
+
+`git clone git@github.com:ros-drivers/four_wheel_steering_msgs.git`
+
+`git clone git@github.com:ros-controls/urdf_geometry_parser.git`
+
+`catkin build -DCATKIN_ENABLE_TESTING=1`
+
+`sudo apt-get install ros-kinetic-moveit` (may be impossible for some reason)
+
+`rosdep install -y --from-paths src --ignore-src --rosdistro ${ROS_DISTRO}` should list some unresolved dependencies:
+
+`git clone git@github.com:ros-drivers/libuvc_ros.git`
+
+`git clone git@github.com:ros-planning/moveit_resources.git`
+
+## ... still NO LUCK
 
 
 
