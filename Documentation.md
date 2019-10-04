@@ -49,7 +49,6 @@ Also you need to add our additional packages:
 
 ```
 - git: {local-name: tiago_sim_integration,        uri: 'https://github.com/rayvburn/tiago_sim_integration.git', version: 'master'}
-- git: {local-name: incare_people_sim,            uri: 'https://github.com/rayvburn/incare_people_sim.git', version: 'master'}
 ```
 
 Move on with instalation tutorial - after getting it done run script which copies necessary files into PAL directories:
